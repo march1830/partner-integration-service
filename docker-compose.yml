@@ -1,0 +1,11 @@
+# Local infrastructure for partner-bank service
+services:
+  postgres:
+    image: postgres:16
+    container_name: partner-postgres
+    environment:
+      POSTGRES_DB: partner
+      POSTGRES_USER: partner
+      POSTGRES_PASSWORD: partner
+    ports:
+      - "5432:5432"

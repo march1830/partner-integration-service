@@ -1,0 +1,9 @@
+databaseChangeLog:
+  - include:
+      file: db/changelog/001-create-card-orders.sql
+  - include:
+      file: db/changelog/002-fill-test-data.sql
+  - include:
+      file: db/changelog/003-index-external-id.sql
+  - include:
+      file: db/changelog/004-index-order-id.sql

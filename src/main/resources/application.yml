@@ -1,0 +1,12 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/partner
+    username: partner
+    password: partner
+  jpa:
+    hibernate:
+      # Schema is managed exclusively by Liquibase; Hibernate only validates entities
+      ddl-auto: validate
+    show-sql: true
+  liquibase:
+    change-log: classpath:db/changelog/db.changelog-master.yaml
