@@ -1,12 +1,14 @@
 package ru.alfa.partner.cards;
 
+import org.springframework.cache.annotation.CacheEvict;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Business logic for partner card operations and response mapping.
+ * Business logic for partner card operations, response mapping, and Redis caching.
  */
 @Service
 public class CardService {
@@ -17,6 +19,7 @@ public class CardService {
         this.coreBankClient = coreBankClient;
     }
 
+    @Cacheable(value = "cards", key = "#cus")
     public List<CardDto> getCards(String cus) {
         List<CoreCardResponse> coreCards = coreBankClient.loadCardsByCus(cus);
 
@@ -27,6 +30,7 @@ public class CardService {
         return result;
     }
 
+    @CacheEvict(value = "cards", key = "#cus")
     public void closeCard(String cus, String cardId) {
         coreBankClient.closeCardInCore(cus, cardId);
     }
