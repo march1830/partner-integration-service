@@ -19,7 +19,8 @@ public class CardService {
         this.coreBankClient = coreBankClient;
     }
 
-    @Cacheable(value = "cards", key = "#cus")
+    // Avoid caching empty fallback responses during Core Bank outages
+    @Cacheable(value = "cards", key = "#cus", unless = "#result.isEmpty()")
     public List<CardDto> getCards(String cus) {
         List<CoreCardResponse> coreCards = coreBankClient.loadCardsByCus(cus);
 
@@ -33,6 +34,10 @@ public class CardService {
     @CacheEvict(value = "cards", key = "#cus")
     public void closeCard(String cus, String cardId) {
         coreBankClient.closeCardInCore(cus, cardId);
+    }
+
+    public void setCoreDown(boolean down) {
+        coreBankClient.setCoreDown(down);
     }
 
     private CardDto toDto(CoreCardResponse core) {

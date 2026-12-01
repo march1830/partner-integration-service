@@ -16,3 +16,21 @@ spring:
       port: 6379
   cache:
     type: redis
+
+resilience4j:
+  circuitbreaker:
+    instances:
+      coreBank:
+        slidingWindowType: COUNT_BASED
+        slidingWindowSize: 4
+        minimumNumberOfCalls: 4
+        failureRateThreshold: 50
+        waitDurationInOpenState: 20s
+        permittedNumberOfCallsInHalfOpenState: 1
+        automaticTransitionFromOpenToHalfOpenEnabled: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: circuitbreakers

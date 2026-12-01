@@ -24,4 +24,10 @@ public class CardController {
         cardService.closeCard(cus, cardId);
         return "Card " + cardId + " closed";
     }
+
+    @PostMapping("/core/fail")
+    public String setCoreDown(@RequestParam boolean down) {
+        cardService.setCoreDown(down);
+        return "Core Bank down=" + down;
+    }
 }
