@@ -9,3 +9,5 @@ databaseChangeLog:
       file: db/changelog/004-index-order-id.sql
   - include:
       file: db/changelog/005-create-transactions.sql
+  - include:
+      file: db/changelog/006-create-bank-accounts.sql
